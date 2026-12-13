@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-pearl font-sans text-gray-800 antialiased; }
+  h1, h2, h3 { @apply tracking-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+  .btn-outline { @apply btn border border-gray-300 bg-white text-gray-700 hover:border-brand-400 hover:text-brand-700; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .input { @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200; }
+  .label { @apply mb-1 block text-xs font-semibold text-gray-600; }
+  .card { @apply rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold text-gray-500; }
+  .td { @apply px-4 py-3 text-sm; }
+}
+
+/* ---- FullCalendar theme ---- */
+.fc { --fc-border-color: #ece8ef; --fc-today-bg-color: #fbf3f9; --fc-page-bg-color: transparent; font-size: 0.85rem; }
+.fc .fc-toolbar-title { font-size: 1.15rem; font-weight: 700; }
+.fc .fc-button-primary { background: #fff; color: #4b5563; border-color: #d1d5db; text-transform: capitalize; font-weight: 600; }
+.fc .fc-button-primary:hover { background: #fbf3f9; color: #7e2a60; border-color: #cf6fae; }
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active { background: #9a3374; border-color: #9a3374; color: #fff; }
+.fc .fc-event { cursor: pointer; border-radius: 6px; padding: 1px 3px; }
+.fc-event.is-cancelled { opacity: 0.45; text-decoration: line-through; }
+
+/* ---- Print: only the receipt is printed ---- */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none !important; }
+}
